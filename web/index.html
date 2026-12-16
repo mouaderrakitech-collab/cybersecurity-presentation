@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>CYBER LAB – Simulation Web (NOVA BANK, fictive)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;overflow:hidden;font-family:"Segoe UI",Calibri,Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0b0b0b;overflow:hidden;color:#fff}
+.pc{position:absolute;top:30px;width:920px;height:900px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+#A{left:30px;background:#000;border:2px solid #fff}#V{left:970px;background:#d9d9d9;border:2px solid #fff}
+.th{height:50px;display:flex;align-items:center;padding:0 18px;font-weight:700;font-size:22px;letter-spacing:2px;gap:12px}
+#A .th{background:#fff;color:#000}#V .th{background:#000;color:#fff;border-bottom:2px solid #fff}
+.dot{width:12px;height:12px;border-radius:50%;background:currentColor;animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+#ab{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#141414;border:1px solid #6c6c6c;border-radius:10px;padding:10px 16px}
+.tile small{color:#a1a1a1;font-size:17px;letter-spacing:2px}.tile div{font:600 26px Consolas,monospace;margin-top:2px;white-space:nowrap}
+#term{flex:1;background:#000;border:1px solid #6c6c6c;border-radius:10px;padding:14px;font:25px/1.5 Consolas,monospace;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#term p{animation:in .4s both;white-space:nowrap;overflow:hidden}.t{color:#808080}.w{color:#d0d0d0}.r{color:#000;background:#fff;font-weight:700;padding:0 6px}.g{color:#fff}.c{color:#fff;font-weight:700}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+#tl{display:flex;justify-content:space-between;padding:6px 10px 0;position:relative}#tl:before{content:"";position:absolute;left:50px;right:50px;top:24px;height:4px;background:#4a4a4a}
+.n{position:relative;text-align:center;width:130px;font-size:17px;color:#a1a1a1}.n i{display:block;width:30px;height:30px;border-radius:50%;background:#4a4a4a;margin:0 auto 6px;border:4px solid #000}.n.on i{background:#a1a1a1}.n.on{color:#fff}.n.cur i{background:#fff;box-shadow:0 0 0 4px #6c6c6c}
+#vb{flex:1;position:relative;background:linear-gradient(135deg,#e8e8e8,#bdbdbd 60%,#9a9a9a);min-height:0}
+.win{position:absolute;background:#fff;color:#111;border:1px solid #000;border-radius:8px;box-shadow:0 12px 40px #0008;overflow:hidden;display:flex;flex-direction:column}
+#mail{left:24px;top:24px;width:850px;height:700px}#web{left:60px;top:60px;width:840px;height:700px;display:none}
+.wt{height:36px;background:#e5e5e5;display:flex;align-items:center;padding:0 12px;font-size:18px;color:#333;justify-content:space-between}.wt b{letter-spacing:4px;color:#666}
+.mg{flex:1;display:grid;grid-template-columns:170px 300px 1fr;min-height:0}.fl{background:#f0f0f0;padding:14px;font-size:19px;line-height:2}
+.ml{border-right:1px solid #ccc;overflow:hidden}.row{padding:10px 14px;border-bottom:1px solid #e5e5e5;font-size:17px}.row b{display:block;font-size:19px}
+.row.new{background:#e5e5e5;border-left:6px solid #000;animation:in .5s both;cursor:pointer}.row.new.read{background:#fff;border-left-color:transparent}.row span{color:#666}
+#rd{padding:20px;font-size:20px;line-height:1.5}#rd h3{font-size:24px;margin-bottom:8px}.lnk{color:#000;text-decoration:underline;cursor:pointer;font-weight:700}
+.tab{background:#e5e5e5;padding:8px 18px;border-radius:8px 8px 0 0;font-size:19px;margin:6px 0 0 8px;display:inline-block}
+.tb{background:#f0f0f0;display:flex;gap:10px;align-items:center;padding:8px 12px;font-size:22px;color:#444}
+#adr{flex:1;background:#fff;border:1px solid #888;border-radius:22px;padding:6px 16px;font:23px "Segoe UI",sans-serif;color:#111;display:flex;gap:10px;align-items:center;cursor:pointer}#lock{cursor:pointer}
+.pg{flex:1;background:#f2f2f2;position:relative}.nb{background:#000;color:#fff;padding:18px 30px;font:700 30px Arial;letter-spacing:3px}
+.lg{width:480px;margin:36px auto;background:#fff;border:1px solid #000;border-radius:12px;padding:26px;box-shadow:0 6px 24px #0003}
+.lg input{width:100%;font-size:22px;padding:12px;margin:8px 0;border:2px solid #777;border-radius:8px;background:#fff}.lg .b{background:#000;color:#fff;padding:14px;text-align:center;font-weight:700;border-radius:8px;margin-top:10px;cursor:pointer;font-size:22px}
+.pop{position:absolute;left:150px;top:112px;width:620px;background:#fff;color:#111;border:3px solid #000;border-radius:10px;box-shadow:0 10px 40px #000a;padding:16px 20px;font-size:21px;display:none;z-index:5;line-height:1.4}
+.big{font:34px Consolas,monospace;background:#ececec;padding:6px 12px;border-radius:8px;margin:6px 0}.hl{background:#000;color:#fff;border-radius:5px;padding:0 4px}.ok{font-weight:700}.ko{font-weight:700;text-decoration:underline}
+#tk{position:absolute;left:0;right:0;bottom:0;height:56px;background:#000e;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:20px;color:#fff;justify-content:space-between}#tk span.a{border-bottom:4px solid #fff;padding:4px 8px}
+#toast{position:absolute;right:24px;top:24px;width:420px;background:#000;color:#fff;border:2px solid #fff;border-radius:10px;padding:14px 18px;font-size:20px;transform:translateX(480px);transition:.5s;z-index:9}#toast.s{transform:none}
+.pulse{outline:4px solid #000;box-shadow:0 0 0 8px #fff;animation:pu 1s infinite}@keyframes pu{50%{outline-color:transparent;box-shadow:none}}
+#ctl{position:absolute;left:30px;right:30px;bottom:24px;height:84px;display:flex;align-items:center;justify-content:space-between}
+button{background:#000;color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 22px;font:600 22px "Segoe UI",sans-serif;cursor:pointer;margin-right:10px}button.p{background:#fff;color:#000}button:hover{background:#6c6c6c;color:#fff}
+#cap{font-size:24px;color:#fff;flex:1;margin-left:14px}#mk{color:#a1a1a1;font-size:16px;text-align:right}
+#end{position:absolute;inset:0 0 116px 0;background:#000e;display:none;align-items:center;justify-content:center;z-index:20}#end>div{width:1500px;background:#000;border:2px solid #fff;border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;font-size:27px}
+#end h2{font-size:34px;margin-bottom:12px}#end li{margin:12px 0;list-style:none}#end a{color:#fff;font-size:22px}
+</style></head><body><div id="stage">
+<div class="pc" id="A"><div class="th"><span class="dot"></span>POSTE ATTAQUANT · console d'observation</div><div id="ab">
+<div class="tiles"><div class="tile"><small>PHASE</small><div id="s1">En attente</div></div><div class="tile"><small>DOMAINE OBSERVÉ</small><div id="s2">—</div></div><div class="tile"><small>CERTIFICAT</small><div id="s3">—</div></div><div class="tile"><small>IDENTIFIANTS CAPTURÉS (FICTIFS)</small><div id="s4">0</div></div></div>
+<div id="term"></div><div id="tl"></div></div></div>
+<div class="pc" id="V"><div class="th">POSTE VICTIME · session utilisateur</div><div id="vb">
+<div class="win" id="mail"><div class="wt"><span>Messagerie – Boîte de réception</span><b>– ▢ ✕</b></div><div class="mg"><div class="fl"><b>Boîte de réception (<span id="un">0</span>)</b><br>Envoyés<br>Corbeille</div><div class="ml" id="ml"><div class="row"><b>RH Atlas (fictif)</b>Planning de la semaine<span> · 09:12</span></div><div class="row"><b>Équipe IT (fictif)</b>Maintenance programmée<span> · 08:40</span></div></div><div id="rd"><div style="color:#777;margin-top:120px;text-align:center;font-size:24px">Sélectionnez un message</div></div></div></div>
+<div class="win" id="web"><div class="wt"><span>Navigateur</span><b>– ▢ ✕</b></div><div><span class="tab">NOVA BANK – Connexion</span></div>
+<div class="tb"><span>◀ ▶ ⟳</span><div id="adr"><span id="lock">🔒</span><span id="dom">https://nova-bank.example</span></div><span>⋮</span></div>
+<div class="pg"><div class="nb">NOVA BANK</div><div class="lg"><b style="font-size:26px">Accès à mon espace</b><input id="u" readonly placeholder="Identifiant"><input id="pw" readonly placeholder="Mot de passe"><div class="b" id="go">Se connecter</div></div>
+<div class="pop" id="pd"></div></div></div>
+<div id="toast"><b>✉ Nouveau message</b><br>NOVA BANK · Action requise sur votre compte</div>
+<div id="tk"><span><b>⊞</b> &nbsp; <span class="a">✉ Messagerie</span> <span id="tkw" style="display:none" class="a">Navigateur</span></span><span>10:30 · 15/12/2026</span></div></div></div>
+<div id="ctl"><div><button class="p" id="bs">▶ Démarrer</button><button id="bp">⏸ Pause</button><button id="bn">⏭ Pas à pas</button><button id="br">↺ Réinitialiser</button></div><div id="cap"></div><div><button id="snd">Son : NON</button><button id="fs">Plein écran</button></div></div>
+<div id="mk" style="position:absolute;right:34px;bottom:4px;color:#808080;font-size:15px">Simulation pédagogique locale · données fictives · domaines .example</div>
+<div id="end"><div><div><h2 class="ko">Conséquences</h2><ul><li>Compte client compromis</li><li>Risque de fraude financière</li><li>Données personnelles exposées</li></ul><p style="font-size:22px;color:#a1a1a1">Et ensuite ? Voir le scénario complémentaire :<br><a href="donnees-personnelles.html">Protection des données personnelles</a></p></div><div><h2 class="ok">Protection</h2><ul><li>Lire le domaine, utiliser un favori</li><li>MFA : un mot de passe volé ne suffit plus</li><li>Gestionnaire de mots de passe : refuse le faux domaine</li><li>Filtrage e-mail (SPF/DKIM/DMARC)</li></ul><button class="p" id="rj">↺ Rejouer</button></div></div></div>
+</div>
+<script>
+const REAL='nova-bank.example',FAKE='n\u03BFva-bank.example';let PU=FAKE;try{PU=new URL('http://'+FAKE).hostname}catch(e){}
+const $=id=>document.getElementById(id),V=$('V'),A=$('A');
+const NODES=['Préparation','Envoi','Ouverture','Clic','Saisie','Capture'];
+let i,run,tm,clk,SND=false,AC=null;
+function beep(f,d){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const hm=s=>s.replace('\u03BF','<span class="hl">\u03BF</span>');
+function log(c,t){const p=document.createElement('p');p.className=c;const s=clk++*13;p.innerHTML='<span class="t">10:'+(30+(s/60|0))+':'+String(s%60).padStart(2,'0')+'</span> '+t;$('term').appendChild(p);while($('term').children.length>12)$('term').firstChild.remove()}
+const tl=n=>[...$('tl').children].forEach((e,k)=>e.className='n'+(k<=n?' on':'')+(k==n?' cur':''));
+const st=(ph,state,cap)=>{$('s1').textContent=ph;A.dataset.phase=ph;V.dataset.state=state;$('cap').textContent=cap};
+const pd=h=>{const p=$('pd');p.innerHTML=h;p.style.display=h?'block':'none'};
+function reset(){clearTimeout(tm);i=0;run=false;clk=0;$('term').innerHTML='';$('tl').innerHTML=NODES.map(n=>'<div class="n"><i></i>'+n+'</div>').join('');
+ $('s2').textContent='—';$('s3').textContent='—';$('s4').textContent='0';$('un').textContent='0';$('ml').querySelectorAll('.new').forEach(e=>e.remove());
+ $('rd').innerHTML='<div style="color:#777;margin-top:120px;text-align:center;font-size:24px">Sélectionnez un message</div>';$('web').style.display='none';$('mail').style.display='flex';$('tkw').style.display='none';
+ $('toast').className='';$('u').value=$('pw').value='';pd('');$('end').style.display='none';$('bs').textContent='▶ Démarrer';pulse(null);
+ log('t','Console d\'observation prête · aucun réseau · scénario local');st('En attente','idle','Appuyez sur Démarrer ou Pas à pas.');pulse(0)}
+function pulse(k){document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));const t=k!=null&&S[k]&&S[k].tg&&document.querySelector(S[k].tg);t&&t.classList.add('pulse')}
+function type(el,t,cb){let n=0;const h=setInterval(()=>{el.value=t.slice(0,++n);if(n>=t.length){clearInterval(h);cb&&cb()}},80)}
+const S=[
+{d:2600,do(){tl(0);st('Préparation','prep','1 · L\'attaquant prépare un domaine ressemblant à celui de la banque.');log('c','$ observe --domaine '+hm(FAKE));log('w','domaine fictif enregistré (simulé) : '+hm(FAKE));log('t','forme technique : '+PU);$('s2').innerHTML=hm(FAKE);$('s3').textContent='En préparation'}},
+{d:2600,do(){tl(1);st('Envoi du message','sent','2 · Un message d\'hameçonnage est « envoyé » (simulation locale).');log('w','message préparé · destinataire : client.demo@nova-bank.example');log('g','envoi simulé : 1 message (aucun e-mail réel)');$('toast').className='s';beep(660,.12)}},
+{d:2600,do(){st('Message délivré','inbox','3 · La victime reçoit le message : notification, puis boîte de réception.');log('g','accusé de réception simulé');$('un').textContent='1';const r=document.createElement('div');r.className='row new';r.id='nm';r.innerHTML='<b>NOVA BANK Sécurité</b>Action requise sur votre compte<span> · 10:31</span>';r.onclick=()=>click('#nm');$('ml').prepend(r)},tg:'#nm'},
+{d:2800,do(){tl(2);st('Message ouvert','open','4 · La victime ouvre le message : urgence et lien trompeur.');$('toast').className='';$('nm').classList.add('read');$('un').textContent='0';log('w','ouverture du message détectée');
+ $('rd').innerHTML='<h3>Action requise sur votre compte</h3><span style="color:#666">De : NOVA BANK Sécurité &lt;securite@'+FAKE+'&gt;</span><p style="margin-top:14px">Bonjour,<br>une activité inhabituelle a été détectée. Pour éviter le blocage, vérifiez votre compte <b>sous 24 h</b> :</p><p style="margin-top:14px"><span class="lnk" id="lk">Vérifier mon compte</span></p>'},tg:'#nm'},
+{d:2600,do(){tl(3);st('Clic détecté','click','5 · Clic sur le lien : le navigateur s\'ouvre sur le faux site.');log('r','CLIC DÉTECTÉ · visite de '+hm(FAKE));$('web').style.display='flex';$('tkw').style.display='inline';$('dom').innerHTML='https://'+FAKE;beep(440,.15)},tg:'#lk'},
+{d:3800,do(){st('Domaine inspecté','domain','6 · Adresse inspectée : le « o » est un omicron grec, indiscernable du « o » latin.');log('w','homographe : U+006F ≠ U+03BF');pd('<b>Inspection du domaine</b><div class="big">n<b>o</b>va-bank.example</div><span class="ok">o = U+006F · alphabet latin (vrai)</span><div class="big">n<span class="hl">\u03BF</span>va-bank.example</div><span class="ko">\u03BF = U+03BF · alphabet grec (faux)</span><div style="margin-top:8px;color:#555">Forme technique : '+PU+'</div>')},tg:'#adr'},
+{d:3800,do(){st('Certificat observé','cert','7 · Cadenas : la connexion est chiffrée, mais cela ne prouve pas que le site soit légitime.');$('s3').innerHTML='valide (domaine piège)';log('w','certificat DV valide pour '+hm(FAKE));pd('<b>🔒 Connexion chiffrée (HTTPS)</b><p>Certificat émis pour : <b>'+FAKE+'</b></p><p class="ok">✔ Le trafic est chiffré</p><p class="ko">✘ Cela n\'atteste pas que ce site soit NOVA BANK</p><p style="color:#555">Un domaine malveillant peut avoir son propre certificat valide.</p>')},tg:'#lock'},
+{d:3200,do(){tl(4);pd('');st('Saisie en cours','typing','8 · Saisie d\'un compte de démonstration (aucune frappe réelle lue).');log('w','page de connexion affichée à la victime');type($('u'),'client.demo',()=>type($('pw'),'••••••••'))},tg:'#go'},
+{d:3200,do(){tl(5);st('Identifiants reçus','captured','9 · L\'événement apparaît chez l\'attaquant : identifiants synthétiques.');$('s4').innerHTML='<span class="r">1</span>';log('r','IDENTIFIANTS REÇUS (FICTIFS) · client.demo / ••••••••');log('w','session ouverte sur le vrai site (simulation)');beep(220,.25)},tg:'#go'},
+{d:0,do(){st('Fin du scénario','end','10 · Conséquences et protection.');$('end').style.display='flex';$('bs').textContent='▶ Démarrer'}}];
+function exec(){if(i>=S.length)return;const s=S[i++];s.do();pulse(i<S.length?i:null);return s}
+function auto(){if(!run)return;const s=exec();if(s&&i<=S.length&&s.d)tm=setTimeout(auto,s.d)}
+function click(sel){if(S[i]&&S[i].tg===sel){clearTimeout(tm);const was=run;exec();if(was){tm=setTimeout(auto,S[i-1].d)}}}
+$('bs').onclick=()=>{if(i>=S.length)reset();run=true;clearTimeout(tm);auto()};
+$('bp').onclick=()=>{run=!run;$('bp').textContent=run?'⏸ Pause':'⏯ Reprendre';clearTimeout(tm);if(run)auto()};
+$('bn').onclick=()=>{run=false;clearTimeout(tm);$('bp').textContent='⏯ Reprendre';exec()};
+$('br').onclick=$('rj').onclick=()=>{reset();$('bp').textContent='⏸ Pause'};
+$('snd').onclick=()=>{SND=!SND;$('snd').textContent='Son : '+(SND?'OUI':'NON');beep(523,.08)};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+document.addEventListener('click',e=>{const t=e.target;if(t.id==='lk')click('#lk');else if(t.id==='lock')click('#lock');else if(t.closest('#adr'))click('#adr');else if(t.id==='go')click('#go')});
+onkeydown=e=>{if(e.key===' '){e.preventDefault();$('bp').click()}if(e.key==='ArrowRight')$('bn').click();if(e.key==='r'||e.key==='R')$('br').click();if(e.key==='Enter')$('bs').click();if(e.key==='f'||e.key==='F')$('fs').click()};
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+onresize=fit;fit();reset();
+</script></body></html>

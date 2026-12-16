@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>CYBER LAB – Simulation industrielle IoT (ligne L1, fictive)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;overflow:hidden;font-family:"Segoe UI",Calibri,Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0b0b0b;color:#fff;overflow:hidden}
+.pc{position:absolute;top:30px;height:900px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:2px solid #fff}
+#L{left:30px;width:1180px;background:#fff;color:#000}#R{left:1230px;width:660px;background:#000}
+.th{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:700;font-size:21px;letter-spacing:2px}
+#L .th{background:#000;color:#fff}#R .th{background:#fff;color:#000}
+#dg{display:block;margin:6px auto 0;width:1150px;height:440px}
+.zone{fill:none;stroke:#6c6c6c;stroke-width:2;stroke-dasharray:10 6}.zl{font:700 15px "Segoe UI",sans-serif;fill:#6c6c6c;letter-spacing:2px}
+.nd rect{fill:#fff;stroke:#000;stroke-width:2.5}.nd .t{font:700 18px "Segoe UI",sans-serif;fill:#000}.nd .s{font:14px "Segoe UI",sans-serif;fill:#555}.nd .g{font:700 14px Consolas,monospace;fill:#000}
+.nd.alert rect{fill:#000;animation:bk 1s infinite}.nd.alert .t,.nd.alert .s,.nd.alert .g{fill:#fff}
+.nd.comp rect{stroke-width:6;stroke-dasharray:14 6}.nd.off rect{fill:url(#hatch)}.nd.off .t,.nd.off .s,.nd.off .g{fill:#000}.nd.iso rect{stroke-dasharray:4 6;fill:#e5e5e5}
+@keyframes bk{50%{fill:#6c6c6c}}
+.lb{fill:none;stroke:#c1c1c1;stroke-width:3}.lf{fill:none;stroke:#000;stroke-width:3;stroke-dasharray:8 10;animation:fl .8s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-18}}
+.lf.anom{stroke-width:6;stroke-dasharray:3 7;animation:fl .3s linear infinite}.lf.lost{stroke:#808080;stroke-dasharray:2 12;animation:none}.lf.off{opacity:0;animation:none}
+.lf.mech{stroke-dasharray:none;animation:none;stroke-width:4}
+body.frozen *{animation-play-state:paused!important}
+#sc{flex:1;margin:8px 14px 14px;background:#111;color:#fff;border:2px solid #000;border-radius:8px;display:flex;flex-direction:column;padding:10px 14px;gap:8px;min-height:0}
+.sh{display:flex;justify-content:space-between;font-size:17px;letter-spacing:2px;color:#d0d0d0;border-bottom:1px solid #4a4a4a;padding-bottom:4px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.m{background:#000;border:1px solid #6c6c6c;border-radius:6px;padding:6px 10px;min-height:92px}
+.m small{display:block;font-size:14px;letter-spacing:2px;color:#a1a1a1}.m big{font:600 38px Consolas,monospace}.m u{text-decoration:none;font-size:15px;color:#a1a1a1;margin-left:6px}
+.m.stale big{color:#808080}.m.stale{border-style:dashed}
+.bar{height:8px;background:#333;margin-top:4px;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#fff;width:0}
+.stt{font:600 24px Consolas,monospace;margin-top:4px}
+.sn{display:flex;gap:6px;margin-top:6px}.sn b{border:1px solid #fff;padding:2px 8px;font:600 15px Consolas,monospace}.sn b.on{background:#fff;color:#000}
+.low{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:8px;min-height:0}
+#al{background:#000;border:1px solid #6c6c6c;border-radius:6px;padding:6px 10px;font:16px/1.45 Consolas,monospace;overflow:hidden}#al small{display:block;font:14px "Segoe UI";letter-spacing:2px;color:#a1a1a1}
+#al p{white-space:nowrap;overflow:hidden}#al p.new{background:#fff;color:#000;animation:bk2 1s infinite}@keyframes bk2{50%{background:#6c6c6c;color:#fff}}
+#tr{background:#000;border:1px solid #6c6c6c;border-radius:6px;padding:4px 8px;position:relative}#tr small{font-size:14px;letter-spacing:2px;color:#a1a1a1}#tr svg{width:100%;height:calc(100% - 20px)}
+#rb{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.tile{background:#141414;border:1px solid #6c6c6c;border-radius:10px;padding:6px 12px}.tile small{color:#a1a1a1;font-size:14px;letter-spacing:2px}.tile div{font:600 19px Consolas,monospace;white-space:nowrap;overflow:hidden}
+#term{height:262px;background:#000;border:1px solid #6c6c6c;border-radius:10px;padding:10px;font:17px/1.4 Consolas,monospace;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#term p{animation:in .4s both;white-space:normal;overflow:hidden}.t{color:#808080}.w{color:#d0d0d0}.r{background:#fff;color:#000;font-weight:700;padding:0 6px}.g{color:#fff}.c{color:#fff;font-weight:700}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+#tl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:3px 14px}
+.n{font-size:16px;color:#808080;display:flex;gap:8px;align-items:center}.n i{width:22px;height:22px;border-radius:50%;background:#4a4a4a;color:#000;font:700 13px/22px Consolas,monospace;text-align:center;font-style:normal;flex:none}
+.n.on{color:#d0d0d0}.n.on i{background:#a1a1a1}.n.cur{color:#fff;font-weight:700}.n.cur i{background:#fff;box-shadow:0 0 0 3px #6c6c6c}
+#card{flex:1;background:#141414;border:1px solid #fff;border-radius:10px;padding:10px 16px;font-size:18px;line-height:1.4;overflow:hidden;min-height:0}#card h4{font-size:19px;letter-spacing:1px;margin-bottom:4px}
+#card li{list-style:none;margin:2px 0}#card li:before{content:"☐ "}#card li.ok:before{content:"☑ "}
+#ctl{position:absolute;left:30px;right:30px;bottom:22px;height:84px;display:flex;align-items:center;justify-content:space-between}
+button{background:#000;color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 20px;font:600 21px "Segoe UI",sans-serif;cursor:pointer;margin-right:10px}button.p{background:#fff;color:#000}button:hover{background:#6c6c6c;color:#fff}
+#cap{font-size:23px;flex:1;margin:0 14px;line-height:1.25}
+.cv.run{animation:belt .5s linear infinite}@keyframes belt{to{stroke-dashoffset:-20}}
+</style></head><body><div id="stage">
+<div class="pc" id="L"><div class="th"><span>POSTE INDUSTRIEL · ligne de production L1 (fictive)</span><span id="clk">T+00:00</span></div>
+<svg id="dg" viewBox="0 0 1150 440" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><line x1="0" y1="0" x2="0" y2="9" stroke="#9a9a9a" stroke-width="4"/></pattern></defs><g id="zones"></g><g id="links"></g><g id="nodes"></g></svg>
+<div id="sc"><div class="sh"><b>SUPERVISION SCADA · LIGNE DE CONDITIONNEMENT L1</b><span id="sct">DONNÉES SIMULÉES</span></div>
+<div class="g4">
+<div class="m" id="mr"><small>VITESSE MOTEUR</small><big id="vr">1450</big><u>tr/min</u><div class="bar"><i id="brr"></i></div></div>
+<div class="m" id="mt"><small>TEMPÉRATURE MOTEUR</small><big id="vt">62.0</big><u>°C</u><div class="bar"><i id="brt"></i></div></div>
+<div class="m" id="mc"><small>ÉTAT CONVOYEUR</small><div class="stt" id="vc">EN MARCHE</div></div>
+<div class="m" id="mp"><small>PRODUCTION</small><big id="vp">128</big><u>pièces</u><div style="font:600 15px Consolas;margin-top:2px" id="vps">EN PRODUCTION</div></div></div>
+<div class="g4">
+<div class="m" id="mpl"><small>ÉTAT DU PLC</small><div class="stt" id="vpl">RUN</div></div>
+<div class="m" id="mcm"><small>COMMUNICATION</small><div class="stt" id="vcm">OK</div></div>
+<div class="m" id="msn"><small>CAPTEURS</small><div class="sn"><b id="s1">S1</b><b id="s2">S2</b><b id="s3">S3</b></div><div style="font:14px Consolas;color:#a1a1a1;margin-top:4px" id="snt">présence · temp. · vitesse</div></div>
+<div class="m" id="mhm"><small>HMI LOCAL</small><div class="stt" id="vhm">DISPONIBLE</div></div></div>
+<div class="low"><div id="al"><small>JOURNAL D'ALARMES</small><div id="alc"></div></div><div id="tr"><small>TENDANCE · vitesse (trait plein) · température (pointillés)</small><svg viewBox="0 0 400 80" preserveAspectRatio="none"><polyline id="pr" fill="none" stroke="#fff" stroke-width="2"/><polyline id="pt" fill="none" stroke="#a1a1a1" stroke-width="2" stroke-dasharray="5 4"/></svg></div></div>
+</div></div>
+<div class="pc" id="R"><div class="th"><span>POSTE ATTAQUANT · observation</span><span>CYBER LAB</span></div><div id="rb">
+<div class="tiles"><div class="tile"><small>PHASE</small><div id="s1p">En attente</div></div><div class="tile"><small>POSTE MAINT.</small><div id="s2p">sain</div></div><div class="tile"><small>ALERTES</small><div id="s3p">0</div></div></div>
+<div id="term"></div><div id="tl"></div><div id="card"></div></div></div>
+<div id="ctl"><div><button class="p" id="bs">▶ Démarrer</button><button id="bp">⏸ Pause</button><button id="bn">⏭ Pas à pas</button><button id="br">↺ Réinit.</button></div><div id="cap"></div><div><button id="snd">Son : NON</button><button id="fs">Plein écran</button></div></div>
+<div style="position:absolute;right:34px;bottom:3px;color:#808080;font-size:14px">Simulation pédagogique locale · aucun équipement réel · adresses de documentation</div>
+</div>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const ND={sv:[22,50,204,90,'SERVEUR INDUSTRIEL','historian · base de données'],mt:[22,250,204,90,'MAINTENANCE','poste du technicien'],
+fw:[262,170,76,100,'PARE-FEU','DMZ'],sc:[380,50,210,90,'SCADA','supervision centralisée'],hm:[380,250,210,90,'HMI','interface homme-machine'],
+pl:[640,150,170,130,'PLC','automate programmable'],ca:[856,52,262,70,'CAPTEURS','présence · température · vitesse'],va:[856,146,262,66,'ACTIONNEUR','variateur / contacteur'],
+mo:[856,232,262,70,'MOTEUR','électrique'],cv:[856,324,262,84,'CONVOYEUR','tapis de production']};
+const LK={sv:'M226 95 H244 V200 H262',mt:'M226 295 H244 V240 H262',fs:'M338 200 H350 V95 H380',sp:'M590 95 H615 V190 H640',hp:'M590 295 H615 V240 H640',pc:'M810 170 H822 V87 H856',pv:'M810 215 H832 V179 H856',vm:'M987 212 V232',mc:'M987 302 V324'};
+const mk=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+function build(){[['8','8','232','424','RÉSEAU IT',20],['252','8','96','424','',0],['360','8','782','424','RÉSEAU OT',372],['840','34','294','386','TERRAIN',852]].forEach(z=>{mk('rect',{x:z[0],y:z[1],width:z[2],height:z[3],rx:10,class:'zone'},$('zones'));if(z[4])mk('text',{x:z[5]||0,y:z[1]==34?52+0:26,class:'zl'},$('zones')).textContent=z[4]});
+ $('zones').lastChild.setAttribute('y',30);$('zones').lastChild.setAttribute('x',848);
+ for(const k in LK){mk('path',{d:LK[k],class:'lb'},$('links'));mk('path',{d:LK[k],class:'lf',id:'l_'+k},$('links'))}
+ for(const k in ND){const[x,y,w,h,t,s]=ND[k];const g=mk('g',{class:'nd',id:'n_'+k},$('nodes'));mk('rect',{x,y,width:w,height:h,rx:8},g);
+  const small=k=='fw';mk('text',{x:x+w/2,y:y+(small?32:25),'text-anchor':'middle',class:'t',style:small?'font-size:14px':''},g).textContent=t;mk('text',{x:x+w/2,y:y+(small?50:44),'text-anchor':'middle',class:'s'},g).textContent=s;
+  mk('text',{x:x+w/2,y:y+h-9,'text-anchor':'middle',class:'g',id:'g_'+k},g).textContent='NORMAL'}
+ const m=mk('g',{id:'spin',transform:'translate(1070 267)'},$('nodes'));mk('circle',{r:22,fill:'#fff',stroke:'#000','stroke-width':3},m);mk('line',{x1:-17,y1:0,x2:17,y2:0,stroke:'#000','stroke-width':4},m);mk('line',{x1:0,y1:-17,x2:0,y2:17,stroke:'#000','stroke-width':4},m);
+ mk('line',{x1:885,y1:384,x2:1090,y2:384,stroke:'#000','stroke-width':6,'stroke-dasharray':'12 8',id:'belt',class:'cv run'},$('nodes'))}
+const ns=(k,c,t)=>{const n=$('n_'+k);n.setAttribute('class','nd'+(c?' '+c:''));if(t!=null)$('g_'+k).textContent=t};
+const lk=(k,c)=>$('l_'+k).setAttribute('class','lf'+(c?' '+c:''));
+const M={};let ST,frozen,auto,tm,i,sched,al,down,pk,blind,sndOn=false,AC=null,clk,trR,trT,alerts,tc;
+function beep(f,d){if(!sndOn)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const fm=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function log(c,t){const p=document.createElement('p');p.className=c;p.innerHTML='<span class="t">'+fm(ST)+'</span> '+t;$('term').appendChild(p);while($('term').children.length>7)$('term').firstChild.remove()}
+function alarm(t){al.push('['+fm(ST)+'] '+t);renderAl()}
+function renderAl(){const a=al.slice(-3);$('alc').innerHTML=a.map((x,k)=>'<p'+(k==a.length-1?' class="new"':'')+'>'+x+'</p>').join('')}
+const LB=['État normal','Communications','Anomalie','Détection','Propagation simulée','Perte de visibilité','État sécurisé','Arrêt préventif','Analyse','Protection et reprise'];
+const tl=n=>[...$('tl').children].forEach((e,k)=>e.className='n'+(k<=n?' on':'')+(k==n?' cur':''));
+function setPh(ph,cap){$('s1p').textContent=ph;$('cap').textContent=cap}
+function later(s,f){sched.push([ST+s,f])}
+function card(h,items,ticks){$('card').innerHTML='<h4>'+h+'</h4>'+items}
+function resetM(){Object.assign(M,{rpm:1450,cmd:1450,up:200,dn:250,temp:62,tau:14,ang:0,pcs:128,prod:'EN PRODUCTION',plc:'RUN',comm:'OK',conv:1,s1:0})}
+function reset(){clearTimeout(tm);i=0;auto=false;frozen=false;document.body.classList.remove('frozen');ST=0;sched=[];al=[];down=null;blind=false;alerts=0;tc=0;trR=[];trT=[];resetM();
+ for(const k in ND)ns(k,'','NORMAL');for(const k in LK)lk(k,k=='mc'||k=='vm'?'mech':'');$('l_vm').setAttribute('class','lf');$('l_mc').setAttribute('class','lf mech');
+ ns('pl','','RUN');ns('mo','','EN MARCHE');ns('cv','','EN MARCHE');ns('va','','ACTIF');ns('hm','','LOCAL OK');ns('ca','','VALIDES');$('belt').setAttribute('class','cv run');
+ $('term').innerHTML='';$('tl').innerHTML=LB.map((n,k)=>'<div class="n"><i>'+(k+1)+'</i>'+n+'</div>').join('');$('alc').innerHTML='';
+ $('s2p').textContent='sain';$('s3p').textContent='0';card('OBJECTIF','<p>Observer comment un incident touchant l\'IT peut atteindre la production, sans jamais toucher un équipement réel.</p><p style="margin-top:6px;color:#a1a1a1">Aucun scan, aucun protocole opérationnel, aucune commande.</p>');
+ $('bs').textContent='▶ Démarrer';$('bp').textContent='⏸ Pause';log('t','Console d\'observation prête · réseau désactivé · scénario local');setPh('En attente','Appuyez sur Démarrer ou Pas à pas. La ligne fonctionne normalement.');render()}
+function render(){const sc=!blind;const rpm=Math.round(M.rd||M.rpm),t=M.temp;
+ $('clk').textContent='T+'+fm(ST);
+ $('mr').className='m'+(sc?'':' stale');$('mt').className='m'+(sc?'':' stale');$('mc').className='m'+(sc?'':' stale');$('mp').className='m'+(sc?'':' stale');
+ if(sc){$('vr').textContent=rpm;$('vt').textContent=t.toFixed(1);$('brr').style.width=Math.min(100,M.rpm/1500*100)+'%';$('brt').style.width=Math.min(100,t)+'%';
+  $('vc').textContent=M.rpm>1300?'EN MARCHE':M.rpm>40?'EN TRANSITION':'ARRÊTÉ';$('vp').textContent=Math.floor(M.pcs);$('vps').textContent=M.prod;
+  $('vpl').textContent=M.plc;$('vcm').textContent=M.comm;pk=[rpm,t.toFixed(1),Math.floor(M.pcs)]}
+ else{$('vr').textContent='———';$('vt').textContent='——.—';$('vc').textContent='INCONNU';$('vp').textContent='———';$('vps').textContent='dernière valeur : '+pk[2];$('vpl').textContent='INCONNU';$('vcm').textContent='PERDUE';
+  $('brr').style.width='0';$('brt').style.width='0'}
+ const run=M.rpm>40;const sw=Math.floor(ST/1.6)%2;
+ [['s1',run&&sw],['s2',t<75],['s3',run]].forEach(([k,v])=>{const e=$(k);e.className=sc?(v?'on':''):'';});$('snt').textContent=sc?(run?'S1 pièce · S2 temp. OK · S3 vitesse OK':'arrêt'):'données indisponibles';
+ $('spin').setAttribute('transform','translate(1070 267) rotate('+M.ang+')');$('belt').setAttribute('class','cv'+(run?' run':''));
+ if(down!=null){const d=ST-down;const e=$('dtx');if(e){e.textContent=fm(d);$('lpx').textContent=Math.floor(d*0.5)}}
+ const mx=(a)=>a.map((v,k)=>(k*400/119).toFixed(1)+','+(80-v*76).toFixed(1)).join(' ');$('pr').setAttribute('points',mx(trR));$('pt').setAttribute('points',mx(trT))}
+function tick(){if(frozen)return;const dt=.1;ST+=dt;
+ if(M.rpm<M.cmd)M.rpm=Math.min(M.cmd,M.rpm+M.up*dt);else if(M.rpm>M.cmd)M.rpm=Math.max(0,M.rpm-M.dn*dt);
+ M.rd=M.rpm>1000?M.rpm+6*Math.sin(ST*1.7)+3*Math.sin(ST*5.1):M.rpm;
+ M.temp+=((28+34*M.rpm/1450)-M.temp)*(dt/M.tau);M.temp+=M.rpm>1000?.01*Math.sin(ST*.9):0;
+ M.ang=(M.ang+M.rpm*dt*6)%360;if(M.rpm>100&&M.plc.indexOf('ARRÊT')<0)M.pcs+=0.5*(M.rpm/1450)*dt;
+ for(let k=sched.length-1;k>=0;k--)if(ST>=sched[k][0]){const f=sched[k][1];sched.splice(k,1);f()}
+ if(++tc%5==0&&!blind){trR.push(Math.min(1,M.rpm/1500));trT.push(Math.min(1,M.temp/100));if(trR.length>120){trR.shift();trT.shift()}}
+ render()}
+const S=[
+{d:5500,do(){tl(0);setPh('État normal','1 · Production normale : moteur, température et compteur évoluent.');log('g','observation : ligne L1 en production (lecture seule)');log('w','poste de maintenance : accès prestataire compromis en amont (hors scénario)');$('s2p').textContent='compromis (hors scénario)'}},
+{d:5500,do(){tl(1);setPh('Communications','2 · Les équipements échangent : SCADA ↔ PLC, HMI ↔ PLC, capteurs, actionneurs.');for(const k in LK)if(k!='vm'&&k!='mc')lk(k,'');log('w','flux cycliques normaux : SCADA ↔ PLC · HMI ↔ PLC');log('w','le pare-feu sépare IT et OT par la zone DMZ');beep(523,.08)}},
+{d:6000,do(){tl(2);setPh('Anomalie','3 · Le poste de maintenance se comporte de façon inhabituelle : tentative d\'accès non autorisé.');ns('mt','comp','COMPROMIS (simulé)');lk('mt','anom');$('s2p').textContent='compromis';log('r','ANOMALIE · poste de maintenance 192.0.2.50');log('w','tentative de connexion vers la DMZ (simulée)');alerts=0}},
+{d:6000,do(){tl(3);setPh('Détection','4 · Le pare-feu et la supervision détectent un flux inhabituel et lèvent une alarme.');ns('fw','alert','ALERTE');ns('sc','','ALARME');alerts=1;$('s3p').textContent='1';alarm('ALARME  flux inhabituel poste maint. → DMZ');log('g','détection : règle de surveillance déclenchée');log('w','alarme transmise à la supervision');beep(880,.15)}},
+{d:6000,do(){tl(4);setPh('Propagation simulée','5 · Une règle trop permissive laisse passer la tentative vers la supervision (PLC non atteint).');lk('fs','anom');ns('sc','comp','PERTURBÉ (simulé)');alerts=2;$('s3p').textContent='2';alarm('ALARME  session SCADA anormale');log('r','tentative vers la zone OT : partielle (simulée)');log('w','le PLC n\'est pas atteint · son programme continue localement')}},
+{d:6500,do(){tl(5);setPh('Perte de visibilité','6 · Le SCADA perd la communication avec le PLC : les opérateurs ne voient plus l\'état réel.');lk('sp','lost');ns('sc','off','PERTE DE VISIBILITÉ');ns('pl','','RUN (local)');blind=true;alerts=3;$('s3p').textContent='3';alarm('ALARME  perte de communication SCADA ↔ PLC');log('r','SCADA aveugle : données de terrain perdues');log('w','côté terrain : la ligne tourne toujours, la HMI locale reste disponible');beep(660,.2)}},
+{d:8500,do(){tl(6);setPh('État sécurisé','7 · Sans visibilité, l\'opérateur déclenche la procédure d\'arrêt sécurisé depuis la HMI locale.');ns('hm','','ARRÊT DEMANDÉ');M.cmd=0;M.dn=250;M.plc='ARRÊT SÉCURISÉ';ns('pl','','ARRÊT SÉCURISÉ');ns('va','','COUPÉ');ns('mo','','DÉCÉLÉRATION');lk('pv','off');M.prod='ARRÊT EN COURS';log('g','procédure : arrêt contrôlé depuis la HMI locale');log('w','moteur décélère · actionneur coupé · PLC en état sécurisé');beep(330,.2)}},
+{d:6500,do(){tl(7);setPh('Arrêt préventif','8 · La ligne est à l\'arrêt : la production est interrompue par prévention.');ns('mo','','ARRÊT');ns('cv','','ARRÊT');lk('vm','off');M.prod='ARRÊTÉE';ns('hm','','LOCAL OK');down=ST;log('g','ligne arrêtée · aucune commande non autorisée constatée (simulé)');log('w','la température du moteur redescend progressivement')}},
+{d:7500,do(){tl(8);setPh('Analyse','9 · Analyse des conséquences : arrêt de production, perte de visibilité, vérifications à mener.');card('CONSÉQUENCES','<ul><li class="ok">Arrêt préventif de la ligne : <b id="dtx">00:00</b></li><li class="ok">Pièces non produites (≈) : <b id="lpx">0</b></li><li class="ok">Perte de visibilité de la supervision</li><li class="ok">Intégrité des programmes PLC à vérifier</li></ul>');log('w','analyse : disponibilité perdue · intégrité à confirmer')}},
+{d:0,do(){tl(9);setPh('Protection et reprise','10 · Isolement, correction des règles, vérification, puis reprise contrôlée.');card('MESURES DE PROTECTION','<ul id="ms"><li id="m1">Isoler le poste de maintenance</li><li id="m2">Corriger la règle du pare-feu (segmentation IT/OT)</li><li id="m3">Comparer les programmes PLC à la sauvegarde</li><li id="m4">Rétablir la supervision</li><li id="m5">Redémarrer progressivement la ligne</li></ul>');
+ const ok=k=>{$('m'+k).className='ok';beep(600,.06)};
+ later(1.5,()=>{ns('mt','iso','ISOLÉ');lk('mt','off');$('s2p').textContent='isolé';ok(1);log('g','poste de maintenance isolé du réseau')});
+ later(4,()=>{ns('fw','','RÈGLES CORRIGÉES');lk('fs','');ok(2);log('g','règle du pare-feu corrigée · flux IT/OT limités')});
+ later(6.5,()=>{ok(3);log('g','programmes PLC comparés à la sauvegarde : conformes (simulé)')});
+ later(9,()=>{lk('sp','');ns('sc','','NORMAL');blind=false;M.comm='RÉTABLIE';alarm('INFO  communication SCADA ↔ PLC rétablie');ok(4);log('g','supervision rétablie')});
+ later(11.5,()=>{M.cmd=1450;M.up=110;M.plc='RUN';ns('pl','','RUN');ns('va','','ACTIF');ns('mo','','EN MARCHE');ns('cv','','EN MARCHE');lk('pv','');lk('vm','');M.prod='REPRISE CONTRÔLÉE';down=null;ok(5);log('g','redémarrage progressif de la ligne');beep(523,.12)});
+ later(26,()=>{M.comm='OK';M.prod='EN PRODUCTION';log('g','production normale rétablie · poste de maintenance toujours isolé')})}}];
+function exec(){if(i>=S.length)return;const s=S[i++];s.do();return s}
+function stepAuto(){if(!auto||frozen)return;const s=exec();if(s&&s.d)tm=setTimeout(stepAuto,s.d)}
+$('bs').onclick=()=>{if(i>=S.length||i>0&&!auto&&false)reset();if(i>=S.length)reset();auto=true;frozen=false;document.body.classList.remove('frozen');$('bp').textContent='⏸ Pause';clearTimeout(tm);stepAuto()};
+$('bp').onclick=()=>{frozen=!frozen;document.body.classList.toggle('frozen',frozen);$('bp').textContent=frozen?'⏯ Reprendre':'⏸ Pause';clearTimeout(tm);if(!frozen&&auto)tm=setTimeout(stepAuto,1500)};
+$('bn').onclick=()=>{auto=false;clearTimeout(tm);frozen=false;document.body.classList.remove('frozen');$('bp').textContent='⏸ Pause';exec()};
+$('br').onclick=()=>reset();
+$('snd').onclick=()=>{sndOn=!sndOn;$('snd').textContent='Son : '+(sndOn?'OUI':'NON');beep(523,.08)};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+onkeydown=e=>{if(e.key===' '){e.preventDefault();$('bp').click()}if(e.key==='ArrowRight')$('bn').click();if(e.key==='r'||e.key==='R')$('br').click();if(e.key==='Enter')$('bs').click();if(e.key==='f'||e.key==='F')$('fs').click()};
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+onresize=fit;fit();build();reset();setInterval(tick,100);
+</script></body></html>

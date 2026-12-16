@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>CYBER LAB – Protection des données personnelles</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;overflow:hidden;font-family:"Segoe UI",Calibri,Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#0b0b0b;color:#fff;overflow:hidden}
+.pc{position:absolute;top:30px;width:920px;height:900px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:2px solid #fff}
+#U{left:30px;background:#e5e5e5;color:#111}#S{left:970px;background:#000}
+.th{height:50px;display:flex;align-items:center;padding:0 18px;font-weight:700;font-size:22px;letter-spacing:2px;gap:12px}
+#U .th{background:#000;color:#fff}#S .th{background:#fff;color:#000}
+.body{flex:1;padding:18px;min-height:0;display:flex;flex-direction:column;gap:14px;position:relative}
+.card{background:#fff;border:1px solid #000;border-radius:10px;padding:16px 20px;font-size:21px}
+.card h3{font-size:25px;margin-bottom:8px}
+.f{display:grid;grid-template-columns:200px 1fr;gap:6px 12px;align-items:center;font-size:21px}.f span{color:#555}
+.f div{border:2px solid #888;border-radius:6px;padding:6px 10px;background:#fff;min-height:38px;font-family:Consolas,monospace}
+.btn{background:#000;color:#fff;text-align:center;padding:12px;border-radius:8px;font-weight:700;font-size:22px;margin-top:8px}
+.badge{display:inline-block;background:#000;color:#fff;border-radius:6px;padding:2px 10px;font-size:18px;margin-right:6px}
+.db{font:19px/1.55 Consolas,monospace;background:#141414;border:1px solid #6c6c6c;border-radius:8px;padding:10px;overflow:hidden;white-space:pre}
+#term{flex:1;background:#000;border:1px solid #6c6c6c;border-radius:10px;padding:14px;font:23px/1.5 Consolas,monospace;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#term p{animation:in .4s both;white-space:nowrap;overflow:hidden}.t{color:#808080}.w{color:#d0d0d0}.r{background:#fff;color:#000;font-weight:700;padding:0 6px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.tile{background:#141414;border:1px solid #6c6c6c;border-radius:10px;padding:8px 14px}.tile small{color:#a1a1a1;font-size:16px;letter-spacing:2px}.tile div{font:600 24px Consolas,monospace}
+#tl{display:flex;justify-content:space-between;padding:6px 10px 0;position:relative}#tl:before{content:"";position:absolute;left:50px;right:50px;top:24px;height:4px;background:#4a4a4a}
+.n{position:relative;text-align:center;width:120px;font-size:16px;color:#a1a1a1}.n i{display:block;width:28px;height:28px;border-radius:50%;background:#4a4a4a;margin:0 auto 6px;border:4px solid #000}.n.on i{background:#a1a1a1}.n.on{color:#fff}.n.cur i{background:#fff;box-shadow:0 0 0 4px #6c6c6c}
+.hid{display:none}
+.lbl{font-size:18px;color:#555;margin-bottom:4px;letter-spacing:1px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.cols .card{font-size:19px}
+#ctl{position:absolute;left:30px;right:30px;bottom:24px;height:84px;display:flex;align-items:center;justify-content:space-between}
+button{background:#000;color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 22px;font:600 22px "Segoe UI",sans-serif;cursor:pointer;margin-right:10px}button.p{background:#fff;color:#000}button:hover{background:#6c6c6c;color:#fff}
+#cap{font-size:24px;flex:1;margin-left:14px}
+#end{position:absolute;inset:0 0 116px 0;background:#000000ee;display:none;align-items:center;justify-content:center;z-index:20}#end>div{width:1620px;background:#000;border:2px solid #fff;border-radius:20px;padding:34px}
+#end h2{font-size:32px;margin-bottom:14px}.k3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;font-size:23px}.k3>div{border:1px solid #6c6c6c;border-radius:12px;padding:16px}.k3 b{display:block;font-size:26px;margin-bottom:6px}
+#end ul{margin-top:16px;padding:0;font-size:23px;columns:2;list-style:none}#end li{margin:6px 0;break-inside:avoid}#end li:before{content:"• "}
+</style></head><body><div id="stage">
+<div class="pc" id="U"><div class="th">APPLICATION · utilisateur fictif</div><div class="body">
+ <div class="card" id="reg"><h3>Créer un compte · MediPlus (application fictive)</h3>
+  <div class="f"><span>Nom</span><div id="f1"></div><span>E-mail</span><div id="f2"></div><span>Téléphone</span><div id="f3"></div><span>Adresse</span><div id="f4"></div><span>Mot de passe</span><div id="f5"></div></div>
+  <div class="btn" id="bt">Créer mon compte</div></div>
+ <div class="card hid" id="ok"><h3>Compte créé</h3><p>Vos informations sont enregistrées sur le serveur de l'application.</p></div>
+ <div class="card hid" id="cq"><h3>Conséquences pour l'utilisateur</h3><p id="cqt" style="line-height:1.7"></p></div>
+</div></div>
+<div class="pc" id="S"><div class="th">SERVEUR · base de données · poste attaquant</div><div class="body">
+ <div class="tiles"><div class="tile"><small>PHASE</small><div id="s1">En attente</div></div><div class="tile"><small>STOCKAGE</small><div id="s2">—</div></div><div class="tile"><small>ENREGISTREMENTS EXPOSÉS</small><div id="s3">0</div></div></div>
+ <div class="db hid" id="db"></div><div id="term"></div><div id="tl"></div>
+</div></div>
+<div id="ctl"><div><button class="p" id="bs">▶ Démarrer</button><button id="bp">⏸ Pause</button><button id="bn">⏭ Pas à pas</button><button id="br">↺ Réinitialiser</button></div><div id="cap"></div><div><button id="snd">Son : NON</button><button id="fs">Plein écran</button></div></div>
+<div style="position:absolute;right:34px;bottom:4px;color:#808080;font-size:15px">Simulation pédagogique locale · données entièrement fictives</div>
+<div id="end"><div><h2>Trois familles de données, trois enjeux</h2><div class="k3">
+ <div><b>Personnelles</b>Identifient une personne : nom, e-mail, téléphone, adresse. Cadre : loi 09-08 (CNDP), RGPD.</div>
+ <div><b>Professionnelles</b>Liées à l'entreprise : clients, contrats, comptes internes. Confidentialité et traçabilité.</div>
+ <div><b>Industrielles</b>Programmes PLC, paramètres de production, historiques. Intégrité et disponibilité avant tout.</div></div>
+ <ul><li>Hacher les mots de passe (jamais en clair)</li><li>Chiffrer les données au repos et en transit</li><li>Limiter les accès : moindre privilège</li><li>Ne collecter que le nécessaire</li><li>Activer la MFA, journaliser les accès</li><li>Sauvegarder et tester la restauration</li></ul>
+ <div style="margin-top:16px"><button class="p" id="rj">↺ Rejouer</button><button id="mp">Voir le mode protégé</button></div></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const NODES=['Compte','Stockage','Accès','Exposition','Impact','Protection'];
+let i,run,tm,clk,prot=false,SND=false,AC=null;
+const D={nom:'Sara DEMO',mail:'sara.demo@exemple.example',tel:'06 00 00 00 00',adr:'12 rue Fictive, Ville-Démo',pw:'Soleil2026'};
+function beep(f,d){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function log(c,t){const p=document.createElement('p');p.className=c;const s=clk++*9;p.innerHTML='<span class="t">02:'+String(10+(s/60|0)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+'</span> '+t;$('term').appendChild(p);while($('term').children.length>9)$('term').firstChild.remove()}
+const tl=n=>[...$('tl').children].forEach((e,k)=>e.className='n'+(k<=n?' on':'')+(k==n?' cur':''));
+const st=(ph,cap)=>{$('s1').textContent=ph;$('cap').textContent=cap};
+function type(el,t,cb){let n=0;const h=setInterval(()=>{el.textContent=t.slice(0,++n);if(n>=t.length){clearInterval(h);cb&&cb()}},28)}
+function pwShown(){return prot?'$2b$12$q7Zr…(haché)':D.pw}
+function dbText(){const r=prot?'[chiffré]':D.nom;const m=prot?'[chiffré]':D.mail;const t=prot?'[chiffré]':D.tel;
+ return 'TABLE users\n id │ nom        │ e-mail                    │ tél.        │ mot de passe\n 01 │ '+(prot?'[chiffré]  ':D.nom)+' │ '+(prot?'[chiffré]                ':D.mail.padEnd(25))+' │ '+(prot?'[chiffré]  ':D.tel)+' │ '+pwShown()}
+function reset(){clearTimeout(tm);i=0;run=false;clk=0;$('term').innerHTML='';$('tl').innerHTML=NODES.map(n=>'<div class="n"><i></i>'+n+'</div>').join('');
+ ['f1','f2','f3','f4','f5'].forEach(k=>$(k).textContent='');$('reg').classList.remove('hid');$('ok').classList.add('hid');$('cq').classList.add('hid');$('db').classList.add('hid');$('end').style.display='none';
+ $('s2').textContent='—';$('s3').textContent='0';$('bs').textContent='▶ Démarrer';$('bp').textContent='⏸ Pause';
+ log('t',prot?'Mode PROTÉGÉ : hachage + chiffrement activés · scénario local':'Mode NON PROTÉGÉ : stockage faible · scénario local');st('En attente','Appuyez sur Démarrer ou Pas à pas.')}
+const S=[
+{d:5200,do(){tl(0);st('Création du compte','1 · L\'utilisateur crée un compte : ses données personnelles sont saisies.');type($('f1'),D.nom,()=>type($('f2'),D.mail,()=>type($('f3'),D.tel,()=>type($('f4'),D.adr,()=>type($('f5'),prot?'••••••••••':D.pw)))));log('w','formulaire d\'inscription affiché (données fictives)')}},
+{d:3200,do(){tl(1);$('reg').classList.add('hid');$('ok').classList.remove('hid');st('Stockage','2 · Le serveur enregistre le compte dans sa base de données.');$('db').classList.remove('hid');$('db').textContent=dbText();$('s2').textContent=prot?'haché + chiffré':'en clair (faible)';log('w','INSERT users · 1 enregistrement');log(prot?'w':'r',prot?'mot de passe haché · champs chiffrés':'ATTENTION : mot de passe stocké en clair');beep(523,.1)}},
+{d:3200,do(){tl(2);st('Accès non autorisé','3 · Une sauvegarde de la base est accessible sans authentification (simulé).');log('r','accès non autorisé simulé : sauvegarde mal protégée');log('w','aucune connexion réelle · aucune requête réseau');beep(330,.18)}},
+{d:3400,do(){tl(3);st('Exposition','4 · Les données de la base sont lues par l\'attaquant.');$('s3').textContent='1';log('r','lecture de la table users');log('w',prot?'contenu illisible sans les clés':'nom, e-mail, tél. et mot de passe lisibles');if(prot)$('db').textContent=dbText()+'\n\n → données inexploitables sans la clé de chiffrement';else $('db').textContent=dbText()+'\n\n → EXPOSÉ : données personnelles lisibles';beep(220,.25)}},
+{d:4200,do(){tl(4);st('Impact','5 · Conséquences pour l\'utilisateur.');$('cq').classList.remove('hid');$('ok').classList.add('hid');$('cqt').innerHTML=prot?'Données illisibles : risque très réduit.<br>Le mot de passe haché ne peut pas être réutilisé directement.':'• Hameçonnage ciblé avec son vrai nom et son e-mail<br>• Risque d\'usurpation d\'identité<br>• Mot de passe réutilisable sur d\'autres sites<br>• Perte de confiance envers l\'application';log('w','impact évalué : '+(prot?'faible':'élevé'))}},
+{d:0,do(){tl(5);st('Protection','6 · Bonnes pratiques et différence entre types de données.');$('end').style.display='flex';$('mp').textContent=prot?'Voir le mode non protégé':'Voir le mode protégé'}}];
+function exec(){if(i>=S.length)return;const s=S[i++];s.do();return s}
+function auto(){if(!run)return;const s=exec();if(s&&i<=S.length&&s.d)tm=setTimeout(auto,s.d)}
+$('bs').onclick=()=>{if(i>=S.length)reset();run=true;clearTimeout(tm);auto()};
+$('bp').onclick=()=>{run=!run;$('bp').textContent=run?'⏸ Pause':'⏯ Reprendre';clearTimeout(tm);if(run)auto()};
+$('bn').onclick=()=>{run=false;clearTimeout(tm);$('bp').textContent='⏯ Reprendre';exec()};
+$('br').onclick=$('rj').onclick=()=>reset();
+$('mp').onclick=()=>{prot=!prot;reset();run=true;auto()};
+$('snd').onclick=()=>{SND=!SND;$('snd').textContent='Son : '+(SND?'OUI':'NON');beep(523,.08)};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+onkeydown=e=>{if(e.key===' '){e.preventDefault();$('bp').click()}if(e.key==='ArrowRight')$('bn').click();if(e.key==='r'||e.key==='R')$('br').click();if(e.key==='Enter')$('bs').click();if(e.key==='f'||e.key==='F')$('fs').click()};
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+onresize=fit;fit();reset();
+</script></body></html>
